@@ -1,0 +1,24 @@
+# Temporal Spring Boot integration (io.temporal:temporal-spring-boot-starter).
+#
+# connection.target — gRPC address of the Temporal Frontend (see compose.yaml port 7233).
+# namespace — Temporal namespace for Workflow Executions started by this app (default cluster namespace is "default").
+# workers — registers a Worker polling the given task queue; must match @WorkflowImpl / @ActivityImpl taskQueues.
+# workers-auto-discovery.packages — packages scanned for @WorkflowImpl classes and @ActivityImpl @Component beans.
+
+spring:
+  application:
+    name: temporal-demo
+
+  temporal:
+    connection:
+      target: ${TEMPORAL_ADDRESS:127.0.0.1:7233}
+    namespace: default
+    workers:
+      - task-queue: demo-task-queue
+    workers-auto-discovery:
+      packages:
+        - com.example.temporaldemo.workflow
+        - com.example.temporaldemo.activity
+
+server:
+  port: ${SERVER_PORT:8081}
